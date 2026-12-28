@@ -15,7 +15,7 @@ CLI — is an npm package. `package.json`'s `files` field is what it ships:
 `bin`, `lib`, `src/components`, `src/styles`, the licence and the README. That
 field has already been wrong once; `tests/install.test.mjs` exists because of it.
 
-The **skills** — `commune-dump`, `commune-write`, `commune-ship`,
+The **skills** — `commune-ask`, `commune-dump`, `commune-write`, `commune-ship`,
 `commune-setup` — are markdown and a couple of scripts, installed by
 `npx skills add dmthepm/commune-wiki`, which reads them out of the GitHub
 repository and links them into `~/.agents/skills/` and each agent's own
@@ -50,7 +50,7 @@ together". That is the mistake this record exists to prevent.
    one line the human can act on. A skill installed from `main` against a wiki
    pinned to an older engine is the expected failure, not an exotic one.
 5. **Shared files are duplicated, not referenced across skills.**
-   `scripts/preflight.mjs` is in all four skills and `references/handoffs.md` in
+   `scripts/preflight.mjs` is in all five skills and `references/handoffs.md` in
    all three loop skills, byte for byte. `tests/skills.test.mjs` fails when the
    copies drift.
 
@@ -61,10 +61,10 @@ together". That is the mistake this record exists to prevent.
 - A wiki can install the engine without the skills, and the skills without being
   a wiki — which is what makes `commune-setup` able to say "this is not a
   Commune wiki yet" instead of failing obscurely.
-- Editing one skill's `preflight.mjs` breaks the build until the other three are
+- Editing one skill's `preflight.mjs` breaks the build until the other four are
   edited too. That is the intended cost: each skill installs and runs alone, and
   the agentskills specification keeps file references inside the skill folder.
-- A version floor bump is four `MIN` constants and four `metadata.version`
+- A version floor bump is five `MIN` constants and five `metadata.version`
   bumps, in one commit.
 
 ## Alternatives rejected
