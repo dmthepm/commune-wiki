@@ -47,8 +47,8 @@ const execFileAsync = promisify(execFile);
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SKILLS = path.join(ROOT, 'skills');
 
-/** The loop, in order, plus the one-time skill. Order is the loop's order. */
-const EXPECTED = ['commune-dump', 'commune-write', 'commune-ship', 'commune-setup'];
+/** The question round, then the loop in its order, then the one-time skill. */
+const EXPECTED = ['commune-ask', 'commune-dump', 'commune-write', 'commune-ship', 'commune-setup'];
 
 /** Every verb the CLI routes, longest first — `src/cli/main.ts` ROUTES. */
 const ROUTES = ['graph query', 'graph related', 'check', 'gate', 'update', 'render', 'rename'];
@@ -68,7 +68,7 @@ async function skillFile(name) {
 	return { file, raw, parsed: parseFrontmatter(raw) };
 }
 
-test('the tree holds exactly the four skills, each with a SKILL.md', async () => {
+test('the tree holds exactly the five skills, each with a SKILL.md', async () => {
 	const entries = await readdir(SKILLS, { withFileTypes: true });
 	const dirs = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
 	assert.deepEqual(dirs.sort(), [...EXPECTED].sort());
@@ -171,7 +171,7 @@ test('commune-setup is user-invoked in both harnesses, and the loop skills are n
 	const mirrored = parseFrontmatter(`---\n${yaml}\n---\n`).data;
 	assert.equal(mirrored.policy?.allow_implicit_invocation, false);
 
-	for (const name of ['commune-dump', 'commune-write', 'commune-ship']) {
+	for (const name of ['commune-ask', 'commune-dump', 'commune-write', 'commune-ship']) {
 		const data = (await skillFile(name)).parsed.data;
 		assert.equal(data['disable-model-invocation'], undefined,
 			`${name} is chained by the skill before it; disabling model invocation breaks the loop`);
@@ -179,9 +179,9 @@ test('commune-setup is user-invoked in both harnesses, and the loop skills are n
 });
 
 test('each loop skill ends by naming the next one', async () => {
-	// There is no router. Three names in loop order, each handing to the next,
+	// There is no router. The names in loop order, each handing to the next,
 	// is the whole invocation rule — so the name has to actually be in the file.
-	const chain = [['commune-dump', 'commune-write'], ['commune-write', 'commune-ship']];
+	const chain = [['commune-ask', 'commune-dump'], ['commune-dump', 'commune-write'], ['commune-write', 'commune-ship']];
 	for (const [from, to] of chain) {
 		const { raw } = await skillFile(from);
 		assert.ok(raw.includes(to), `${from}/SKILL.md never names ${to}`);
@@ -212,7 +212,7 @@ test('skills are not in the npm tarball', async () => {
 		'package.json `files` must not ship skills/');
 });
 
-test('npx skills add installs all four folders, references, scripts and assets included', async (t) => {
+test('npx skills add installs all five folders, references, scripts and assets included', async (t) => {
 	// The only assertion here that needs a registry. It installs project-level
 	// into a throwaway working directory, with HOME pointed somewhere throwaway
 	// too so a global fallback can never touch the developer's real skills — and
