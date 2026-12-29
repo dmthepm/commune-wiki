@@ -29,7 +29,8 @@ full path.
   reaction, a decision. "Tell me about the distance between those two" is an
   essay prompt; ask about the moment that caused it.
 - **Every question rests on something you read.** Name the page and what it
-  says. If you cannot point at the line, drop the question.
+  says, and claim no more than it says: a plan on a page is not proof it
+  happened. If you cannot point at the line, drop the question.
 - **Old is not wrong.** A date only tells you where to look. A page is stale
   when a sentence on it is contradicted by a newer page, names a date that has
   passed, or describes as current something the wiki has since moved on from.
@@ -70,9 +71,9 @@ full path.
 4. **Choose.** Rank by how much one answer would change: how many pages it
    touches, how many pages link to those, and whether only the author could know
    it. Merge candidates one story would settle. Take the top three. A
-   missing page has no links to count, so if step 3 found one, give the
-   strongest a place among the three. If only one is good, ask one. If none is,
-   say so and stop.
+   missing page has no links to count, so weigh it by how many pages lean on it,
+   but never ask a weak question to fill a place. If only one is good, ask one.
+   If none is, say so and stop.
 
 5. **Write the file.** Output: `dumps/<yyyy-mm-dd>.questions.md`; create
    `dumps/` if the wiki has none, and if the path exists add `-2`, `-3`. Per
@@ -84,8 +85,9 @@ full path.
    path. Say: *"Answer in any order, in one go. Skip what bores you."* Stop.
 
 7. **Hand off the answer.** When it comes, list the pages it actually bears on,
-   which may not be the ones you expected, one line each. Ask which to do first,
-   then say: *"Run `commune-dump`"* with that page as the target and the whole
+   most affected first, one line each. It may answer none of your questions; go
+   by what was said, and offer a new page when no page fits. Ask which to do
+   first, then say: *"Run `commune-dump`"* with that page as the target and the whole
    answer verbatim. One page per run; the same answer can be dumped again for
    the next page. What the author skipped stays skipped.
 
