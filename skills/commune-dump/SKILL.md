@@ -2,7 +2,7 @@
 name: commune-dump
 description: Turn a dictated or pasted dump into a dated dump file and a connect file for a Commune wiki. Use when the user dictates or pastes a note idea, says "dump", names a note to redo or a page to add, or hands over a transcript to turn into wiki content. Requires the wiki's installed commune CLI; writes dumps/<date>-<slug>.md and dumps/<date>-<slug>.connect.md, then hands off to commune-write.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   commune-schema: "1"
 ---
 
@@ -64,9 +64,9 @@ one hyphen. Create `dumps/` if the wiki has none.
 4. **Connect.** Input: the dump file. In order:
    - `$COMMUNE graph related - --json < dumps/<slug>.md` → `mentions`.
    - If the target file already exists, `$COMMUNE graph related <target> --json`
-     → `target.inbound` and `target.outbound`; then **one**
-     `$COMMUNE graph query --json`, where every entry carries its own
-     `inbound` array — its length is the count `at_risk` needs for each
+     → `target.inbound` counts its `inbound`, `target.outbound` its `links`;
+     then **one** `$COMMUNE graph query --json`, where every entry carries its
+     own `inbound` array — its length is the count `at_risk` needs for each
      resolved outbound link.
    - List the dump's subjects yourself — the proper nouns, projects and claims a
      reader would expect a note for — one phrase per line, and pipe that list to
