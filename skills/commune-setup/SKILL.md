@@ -3,7 +3,7 @@ name: commune-setup
 description: One-time setup of a Commune wiki for the authoring loop. Writes WRITING.md by interview, migrating any existing writing document into it, and decides the dumps policy. Use when the user runs it by name on a wiki that has no WRITING.md yet.
 disable-model-invocation: true
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   commune-schema: "1"
 ---
 
@@ -15,6 +15,9 @@ document and the links to it repointed.
 
 User-invoked on purpose. It writes the file every other skill obeys, and it asks
 questions only the wiki's owner can answer.
+
+Run every command from the wiki root. `scripts/` is in this skill's own folder:
+stay at the wiki root, use its full path.
 
 ## Rules
 
