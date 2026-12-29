@@ -2,7 +2,7 @@
 name: commune-ship
 description: Verify and ship the file set one dump produced in a Commune wiki — check against the baseline, file the updates entry, build, gate, confirm hrefs, commit, open the PR. Use when the user says ship, or when a reviewed draft is ready to go out. Requires the wiki's installed commune CLI; reads dumps/<slug>.connect.md and dumps/<slug>.answers.md, writes dumps/<slug>.ship.md and the PR. Never merges.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   commune-schema: "1"
 ---
 
@@ -14,6 +14,7 @@ alone.
 
 Run every command from the wiki root. Pass no `--root`. `$COMMUNE` is the path
 step 1 prints. Handoff file shapes: `references/handoffs.md`.
+`scripts/` is in this skill's own folder: stay at the wiki root, use its full path.
 
 ## Rules
 

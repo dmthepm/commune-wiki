@@ -2,7 +2,7 @@
 name: commune-dump
 description: Turn a dictated or pasted dump into a dated dump file and a connect file for a Commune wiki. Use when the user dictates or pastes a note idea, says "dump", names a note to redo or a page to add, or hands over a transcript to turn into wiki content. Requires the wiki's installed commune CLI; writes dumps/<date>-<slug>.md and dumps/<date>-<slug>.connect.md, then hands off to commune-write.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   commune-schema: "1"
 ---
 
@@ -16,6 +16,7 @@ prints; run it directly, with no `node` in front. `<slug>` below always means
 `<yyyy-mm-dd>-<target-slug>`, the dump file's own stem, where `<target-slug>` is
 the target's title lowercased with every run of non-alphanumerics turned into
 one hyphen. Create `dumps/` if the wiki has none.
+`scripts/` is in this skill's own folder: stay at the wiki root, use its full path.
 
 ## Rules
 
