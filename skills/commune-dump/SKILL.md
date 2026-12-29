@@ -63,11 +63,10 @@ one hyphen. Create `dumps/` if the wiki has none.
 
 4. **Connect.** Input: the dump file. In order:
    - `$COMMUNE graph related - --json < dumps/<slug>.md` → `mentions`.
-   - If the target file already exists, `$COMMUNE graph related <target> --json`
-     → `target.inbound` counts its `inbound`, `target.outbound` its `links`;
-     then **one** `$COMMUNE graph query --json`, where every entry carries its
-     own `inbound` array — its length is the count `at_risk` needs for each
-     resolved outbound link.
+   - If the target file already exists, **one** `$COMMUNE graph query --json`.
+     The lengths of the target entry's `inbound` and `outbound` arrays are
+     `target.inbound` and `target.outbound`. `outbound` holds the resolved links
+     `at_risk` lists; each one's count is its own entry's `inbound` length.
    - List the dump's subjects yourself — the proper nouns, projects and claims a
      reader would expect a note for — one phrase per line, and pipe that list to
      `$COMMUNE graph related - --json`. You wrote the list, so you carry each
