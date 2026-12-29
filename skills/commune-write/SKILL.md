@@ -2,7 +2,7 @@
 name: commune-write
 description: Grill, draft and refine one Commune piece from a dump. Use when a dumps/*.connect.md exists with no answered round (ask the round), when an answers file has a new answered round (draft or refine), or when the user gives a one-sentence correction on a drafted piece. Requires the wiki's installed commune CLI; writes into the real content file plus dumps/<slug>.answers.md and dumps/<slug>.review.html, then hands off to commune-ship.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   commune-schema: "1"
 ---
 
@@ -13,6 +13,7 @@ Grill, draft, refine. One piece per run. The draft goes into the real file in
 
 Run every command from the wiki root. Pass no `--root`. `$COMMUNE` is the path
 step 1 prints. Handoff file shapes: `references/handoffs.md`.
+`scripts/` is in this skill's own folder: stay at the wiki root, use its full path.
 
 ## Rules
 
